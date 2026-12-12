@@ -1,0 +1,6 @@
+name = "thai-law-lean"
+version = "0.1.0"
+defaultTargets = ["ThaiLaw"]
+
+[[lean_lib]]
+name = "ThaiLaw"

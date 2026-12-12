@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Extract corpus and run Python tests
+        run: |
+          python3 scripts/extract_book1.py
+          python3 -m unittest scripts.test_extract
+          python3 scripts/audit.py
