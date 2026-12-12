@@ -113,8 +113,8 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
   Book I sections, **0 text diffs vs v1** after normalization —
   `sources/ccc-book1-v2-diff.md`; full CCC v2: 1,849 sections, 116 substantive
   diffs vs 2021 — `sources/ccc-full-v2-diff.md`). `scripts/lint_paras.py`
-  checks วรรค-level refs on v2: 142 paragraph refs + 2,312 section refs,
-  **0 mechanical findings**; 19 reading-tier item anomalies remain.
+  checks วรรค-level refs on v3 (both codes): 171 paragraph refs + 3,267
+  section refs, **0 mechanical findings**; 23 reading-tier item anomalies remain.
   Lean `CccBook1Data` is generated from official corpus v3 (228 sections
   incl. §§193/1–35, real paragraphs).
 - **Both codes now have official v3 corpora** (Krisdika SPA DOM captures,
