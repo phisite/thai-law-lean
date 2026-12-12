@@ -27,8 +27,8 @@ Deliberate modeling choices (documented limits):
   rights if later born alive) is conditional/future-looking and not modeled.
 * Dates are day-granular; on the death date itself `personalityAt` still holds
   (death time-of-day is not modeled).
-* Paragraph granularity: the corpus flattens วรรค breaks, so rules cite
-  section-level `Loc.sec`, never `Loc.para`.
+* Paragraph granularity: corpus v2 (`Book1Data` from `ccc-book1-frozen-v2.txt`)
+  has real วรรค breaks; the rules in this file cite section-level `Loc.sec`.
 -/
 
 set_option maxRecDepth 16384

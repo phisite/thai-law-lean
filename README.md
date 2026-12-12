@@ -100,7 +100,8 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
   diffs vs 2021 — `sources/ccc-full-v2-diff.md`). `scripts/lint_paras.py`
   checks วรรค-level refs on v2: 142 paragraph refs + 2,312 section refs,
   **0 mechanical findings**; 19 reading-tier item anomalies remain.
-  `ThaiLaw/CccBook1Data` still uses the v1 single-paragraph shape.
+  Lean `CccBook1Data` is generated from v2 (228 sections incl. §§193/1–35,
+  real paragraphs).
 - **Snapshots are 2021** (PyThaiNLP releases). Book I text is stable, but neither
   corpus has been re-verified against the current consolidated OCS/Gazette text.
   The Penal snapshot also lacks the `is-cancelled` column, so cancelled-ref

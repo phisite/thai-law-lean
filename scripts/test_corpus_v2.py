@@ -46,6 +46,13 @@ class TestCorpusV2(unittest.TestCase):
         self.assertNotIn("\u200b", self.text)
         self.assertNotIn("\r", self.text)
 
+    def test_book1data_generated_from_v2(self):
+        lean = (ROOT / "ThaiLaw" / "CccBook1Data.lean").read_text(encoding="utf-8")
+        seg = lean[lean.index("def exp_15"):lean.index("theorem agree_15")]
+        self.assertIn("⟨2,", seg)  # §15 has two paragraphs in v2
+        self.assertIn("def exp_193_35", lean)
+        self.assertIn("theorem agree_193_35", lean)
+
     def test_para_numbering_sequential(self):
         for s in self.parsed:
             self.assertEqual([n for n, _ in s["paras"]], list(range(1, len(s["paras"]) + 1)))
