@@ -7,3 +7,4 @@ import ThaiLaw.Refs
 import ThaiLaw.Fault
 import ThaiLaw.CorpusIds
 import ThaiLaw.Faults
+import ThaiLaw.Rules

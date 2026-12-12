@@ -6,9 +6,9 @@ Formalizing Thai statute law in Lean 4 (core only, no Mathlib), modeled on
 statute text as kernel-checked data, rules anchored to exact quotes,
 python/Lean parser agreement, and an explicit proved-vs-reading evidence split.
 
-**Status: Phase 0 (corpus + parser agreement) and Phase 1 (fault linter) done.**
-No legal semantics are formalized yet (Phase 2), and no theorem here claims a
-legal interpretation is correct.
+**Status: Phase 0, Phase 1, Phase 1b (full Book I agreement), and a Phase 2
+pilot slice done.** Theorems prove statements about our encoding of the frozen
+snapshot; none claims a legal interpretation is correct.
 
 ## Phase 0 — corpus + parser agreement
 
@@ -47,6 +47,23 @@ of which are paragraph-restart artifacts of the flattened source text (below).
 digits, `/sub` form, ทวิ/ตรี word forms: มาตรา ๒๗๗ ทวิ = id 277/2);
 `ThaiLaw/Fault.lean` holds the checker kinds and soundness lemmas.
 A positive control theorem proves CCC §20's reference to §1448 resolves.
+
+## Phase 2 pilot — CCC Book I semantic rules (`ThaiLaw/Rules.lean`)
+
+Hand-written rule slice with lexifina-style quote anchoring (each rule carries
+its `Loc` + exact quoted words; kernel theorems check every quote occurs in
+its corpus section, and every cited section exists in `cccIds`):
+
+- **Capacity §§15–21**: `Person` facts (birth date, born-alive, death, valid
+  marriage ever) with `completedYears` legal-age arithmetic (majority at the
+  completed 20th year, §19), `suiJuris` (of age OR validly married, §§19–20),
+  post-birth `personalityAt` (§15 para. 1 model). Quantified theorems:
+  majority exactly on the 20th birthday; unmarried minor is not sui juris;
+  married minor is; no personality if not born alive.
+- **Juristic acts §§149–151**: `ActFacts` → `Validity` (void/voidable/valid).
+  §150's public-order predicate is an **input fact**, never decided by the
+  model; §151 is a theorem — validity is independent of compliance with
+  non-public-order law by construction. §21 consent defect → voidable.
 
 ## Layout
 
@@ -96,9 +113,10 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
 - Phase 1b: paragraph recovery probed 2026-12-12 — OCS API is encrypted/chunked
   and the HF mirror lacks the CCC (see `sources/SOURCES.md`); Gazette-PDF route
   remains. Parser agreement now covers all of Book I (193 theorems).
-- Phase 2: CCC Book I semantic rules (capacity §§15–27, juristic acts §§149–157)
-  with open-textured predicates (§5 good faith, §150 public order) modeled as
-  sourced data, never as decidable definitions.
+- Phase 2 (continued): prescription (§§193/1 ff.), remaining Book I capacity
+  and juristic-act rules, Criminal Code Book I elements — open-textured
+  predicates (§5 good faith, §150 public order, mens rea) stay sourced inputs,
+  never decidable definitions.
 
 ## License
 
