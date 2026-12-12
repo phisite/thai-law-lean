@@ -73,9 +73,12 @@ predicate), periods by claim kind (§§193/30/32: 10y, 193/33: 5y, 193/34: 2y),
 interruption restart (§§193/14–15: acknowledgment and filing-type grounds;
 prior elapsed time discarded), §193/11 party-agreement irrelevance (theorem),
 §193/29 pleading requirement (theorem). Quote-anchored to `exp_193_N` corpus
-sections. Excluded and documented in the file header: §193/17 retroactive
-nullification, §§193/19–23 suspension windows, §193/35, §193/13 accrual
-variants (accrual date is an input).
+Modeled: §193/17 retroactive nullification (`filingVoided`), §193/17 para. 2
+sixty-day grace, §§193/19–23 suspension extensions (force majeure +30d,
+capacity/guardian +1y, marriage-end +1y, death +1y — input-triggered,
+never shortening), §193/35 acknowledgment-claim deadline. Remaining
+exclusions in the file header: §193/13 accrual variants (accrual date is
+an input), §193/16, §193/6 part-months.
 
 ## Layout
 
@@ -142,10 +145,11 @@ clause per kind per section; referential clauses yield no record.
 
 - Phase 1b: paragraphs recovered for the full CCC from a mirror (see
   `sources/SOURCES.md`); official Krisdika spot-check corroborates sampled
-  diffs. Parser agreement covers all of Book I (228 theorems, v2 shape).
-- Phase 2 (continued): prescription suspension/retroactivity rules
-  (§§193/17–23, 193/35), remaining Book I capacity and juristic-act rules,
-  Criminal Code Book I elements — open-textured predicates (§5 good faith,
+  diffs. Parser agreement covers all of Book I (228 theorems, official v3 shape).
+- Phase 2 (continued): Criminal Code Book I elements (attempt/liability),
+  remaining Book I capacity and juristic-act rules — open-textured
+  predicates (§5 good faith, §150 public order, mens rea) stay sourced
+  inputs, never decidable definitions.
   §150 public order, mens rea) stay sourced inputs, never decidable definitions.
 
 ## License
