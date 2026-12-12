@@ -93,8 +93,9 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
 
 ## Roadmap
 
-- Phase 1b: recover paragraph structure from OCS/Gazette; re-verify the frozen
-  snapshot against current OCS text; extend parser agreement to all of Book I.
+- Phase 1b: paragraph recovery probed 2026-12-12 — OCS API is encrypted/chunked
+  and the HF mirror lacks the CCC (see `sources/SOURCES.md`); Gazette-PDF route
+  remains. Parser agreement now covers all of Book I (193 theorems).
 - Phase 2: CCC Book I semantic rules (capacity §§15–27, juristic acts §§149–157)
   with open-textured predicates (§5 good faith, §150 public order) modeled as
   sourced data, never as decidable definitions.

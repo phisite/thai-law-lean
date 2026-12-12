@@ -27,9 +27,15 @@ Retrieved: 2026-12-12.
   from the CSV row, including Thai numerals and the `มาตรา …` prefix.
 - The CSVs have **no paragraph (วรรค) breaks**: each section becomes one `@p 1`
   line. Paragraph/item recovery requires the OCS HTML or Royal Gazette text
-  (Phase 1b). Investigated 2026-12-12: `searchlaw.ocs.go.th` is an Angular SPA
-  (API not yet mapped); HF `iapp/rag_thai_laws` holds whole-law texts in an
-  832 MB CSV (paragraph breaks may survive there — untested).
+  (Phase 1b). Probed 2026-12-12:
+  - `searchlaw.ocs.go.th` is an Angular SPA; its API root is `/ocs-api` and
+    requests carry an encrypted `reqHeader` (`encryptMassage`) with chunked
+    submit — not reversed (disproportionate for this phase).
+  - HF `iapp/rag_thai_laws` (832 MB, OCS-derived) preserves paragraph breaks
+    in `txt`, but the CCC itself is absent: title `LIKE '%แพ่งและพาณิชย์%'`
+    via datasets-server returns only 3 announcement rows, and `txt` LIKE the
+    unique §15 phrase returns 0 rows.
+  - Remaining route: Royal Gazette PDFs (per-amendment) or reversing the OCS API.
 
 ## Verification status
 
