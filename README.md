@@ -92,12 +92,13 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
 
 ## Known limitations
 
-- **Paragraph breaks are lost.** The source CSVs flatten วรรค structure, so each
-  section is stored as a single paragraph. Recovering paragraphs needs the OCS
-  HTML/Gazette source (the OCS search site is a JS SPA; the HF
-  `iapp/rag_thai_laws` mirror is an 832 MB whole-law dump). Until then,
-  item-sequence findings are low-precision reading-tier candidates and there is
-  no paragraph-granularity reference checking.
+- **Paragraphs recovered in corpus v2, not yet in the Lean encoding.** The
+  2021 CSVs flatten วรรค breaks; `scripts/extract_book1_v2.py` recovers them
+  from a non-official mirror (`sources/matralaw-ccc.html`, 79 multi-paragraph
+  Book I sections, **0 text diffs vs v1** after normalization —
+  `sources/ccc-book1-v2-diff.md`). `ThaiLaw/CccBook1Data` still uses the v1
+  single-paragraph shape, so item-sequence linter findings stay
+  low-precision reading-tier candidates for now.
 - **Snapshots are 2021** (PyThaiNLP releases). Book I text is stable, but neither
   corpus has been re-verified against the current consolidated OCS/Gazette text.
   The Penal snapshot also lacks the `is-cancelled` column, so cancelled-ref

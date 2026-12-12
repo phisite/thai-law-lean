@@ -19,6 +19,22 @@ copyright). See the upstream README: https://github.com/PyThaiNLP/thai-law
 
 Retrieved: 2026-12-12.
 
+## Corpus v2 mirror (Phase 1b, paragraph recovery)
+
+- File: `matralaw-ccc.html` (1,712,224 bytes, SHA-256
+  `cffc7eaca50c73576ea74b019f5119c19b05220af9e1780bc57918d91b8db3d3`),
+  retrieved 2026-12-12 from https://www.matralaw.com/law/ประมวลกฎหมายแพ่งและพาณิชย์
+  (non-official commercial mirror; the statute text is official text).
+- `scripts/extract_book1_v2.py` parses `<p>` elements into sections/paragraphs:
+  228 sections in the Book I span (plain 1–193 + inserted 193/1–193/35),
+  79 multi-paragraph. Output `ccc-book1-frozen-v2.txt`; diff vs the 2021 CSV
+  snapshot after normalization (Thai→Arabic digits, header stripped):
+  **0 sections differ** — see `ccc-book1-v2-diff.md`. The mirror matching the
+  2021 OCS snapshot is corroboration, not authoritative re-verification
+  against the Royal Gazette.
+- Lean `CccBook1Data` still encodes the v1 single-paragraph shape; v2
+  paragraph splits are load-bearing only for future `Loc.para` rules.
+
 ## Derived frozen text (Phase 0)
 
 - `ccc-book1-frozen.txt`: canonical format (`@book`/`@s`/`@p` lines, LF endings,

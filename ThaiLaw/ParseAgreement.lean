@@ -39,3 +39,10 @@ paragraph breaks; see `sources/SOURCES.md`). -/
 theorem sample_one_para_each :
     (Parse.parse sampleRaw).all (fun s => s.paras.length == 1) = true := by
   decide
+
+/-- The Lean parser handles multiple paragraphs per section (the v2 corpus
+shape; every v1 sample section had exactly one paragraph). -/
+theorem parse_two_paragraphs :
+    Parse.parse (th!"@s 15 0" ++ [10] ++ th!"@p 1 AAA" ++ [10] ++ th!"@p 2 BBB" ++ [10]) =
+      [⟨⟨15, 0⟩, [⟨1, th!"AAA"⟩, ⟨2, th!"BBB"⟩], []⟩] := by
+  decide
