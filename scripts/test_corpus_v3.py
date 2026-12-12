@@ -47,6 +47,12 @@ class TestCorpusV3(unittest.TestCase):
         self.assertIn((1755, 0), self.by_id)
         self.assertIn((193, 35), self.by_id)
 
+    def test_book1data_generated_from_v3(self):
+        lean = (ROOT / "ThaiLaw" / "CccBook1Data.lean").read_text(encoding="utf-8")
+        self.assertEqual(lean.count("theorem agree_"), 228)
+        seg = lean[lean.index("def exp_15"):lean.index("theorem agree_15")]
+        self.assertIn("⟨2,", seg)
+
     def test_dom_reparse_matches_canonical(self):
         sections = v3.parse_body(v3.load_body_paras())
         self.assertEqual(len(sections), 1849)

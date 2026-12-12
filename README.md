@@ -112,8 +112,8 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
   diffs vs 2021 — `sources/ccc-full-v2-diff.md`). `scripts/lint_paras.py`
   checks วรรค-level refs on v2: 142 paragraph refs + 2,312 section refs,
   **0 mechanical findings**; 19 reading-tier item anomalies remain.
-  Lean `CccBook1Data` is generated from v2 (228 sections incl. §§193/1–35,
-  real paragraphs).
+  Lean `CccBook1Data` is generated from official corpus v3 (228 sections
+  incl. §§193/1–35, real paragraphs).
 - **Snapshots are 2021; official spot-check done 2026-12-12.** Krisdika SPA
   excerpts corroborate the mirror on all sampled substantive diffs
   (`sources/ocs-spotcheck-2026-12-12.md`); full-corpus Gazette verification
