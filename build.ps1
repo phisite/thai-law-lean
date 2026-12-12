@@ -1,10 +1,14 @@
-# Phase 0 build (Windows): extract corpus -> python tests -> audit -> lake build
+# Phase 0+1 build (Windows): extract -> lint -> generate faults -> tests -> audit -> lake build
 $ErrorActionPreference = 'Stop'
 $env:PYTHONIOENCODING = 'utf-8'
 $env:Path = "$env:USERPROFILE\.elan\bin;$env:Path"
 python scripts\extract_book1.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-python -m unittest scripts.test_extract
+python scripts\lint_refs.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+python scripts\gen_faults.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+python -m unittest scripts.test_extract scripts.test_lint
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\audit.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

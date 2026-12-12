@@ -1,0 +1,55 @@
+code,kind,evidence,source_id,target_id,detail
+ccc,item_not_from_one,reading,59,,"first=(4) seq=[4, 5, 6]"
+ccc,item_gap,reading,61,,"item 3->1 seq=[1, 2, 3, 1, 2]"
+ccc,item_gap,reading,119,,"item 1->3 seq=[1, 3, 5, 6]"
+ccc,item_not_from_one,reading,127,,"first=(2) seq=[2, 1, 2]"
+ccc,item_gap,reading,127,,"item 2->1 seq=[2, 1, 2]"
+ccc,item_not_from_one,reading,193/17,,first=(2) seq=[2]
+ccc,item_not_from_one,reading,193/18,,"first=(3) seq=[3, 4, 5]"
+ccc,item_gap,reading,193/33,,"item 3->6 seq=[1, 2, 3, 6, 4, 5, 1, 2, 5]"
+ccc,item_gap,reading,193/34,,"item 7->1 seq=[1, 2, 3, 4, 5, 6, 7, 1, 8, 9]"
+ccc,duplicate_id,mechanical,283,,2 rows
+ccc,header_mismatch,mechanical,283,383,มาตรา ๓๘๓  ถ้าเบี้ยปรับที่ริบนั้นสูงเกินส่วน ศาลจะลดลงเป็นจำ
+ccc,header_missing,mechanical,798,,มาตร ๗๙๘  กิจการอันใดท่านบังคับไว้โดยกฎหมายว่าต้อง
+ccc,item_not_from_one,reading,953,,first=(2) seq=[2]
+ccc,item_not_from_one,reading,956,,first=(4) seq=[4]
+ccc,item_not_from_one,reading,960,,"first=(2) seq=[2, 3]"
+ccc,item_dup,reading,969,,"item 4 repeated seq=[1, 2, 3, 4, 4]"
+ccc,item_not_from_one,reading,1119,,first=(5) seq=[5]
+ccc,item_dup,reading,1323,,"item 3 repeated seq=[1, 2, 3, 3]"
+ccc,item_gap,reading,1436,,"item 4->1 seq=[1, 2, 3, 4, 1, 2, 3]"
+ccc,item_not_from_one,reading,1447,,first=(2) seq=[2]
+ccc,item_not_from_one,reading,1492,,first=(2) seq=[2]
+ccc,item_gap,reading,1517,,"item 2->10 seq=[1, 2, 10, 8]"
+ccc,item_dup,reading,1523,,"item 1 repeated seq=[1, 1]"
+ccc,item_not_from_one,reading,1524,,"first=(3) seq=[3, 4, 6]"
+ccc,item_gap,reading,1524,,"item 4->6 seq=[3, 4, 6]"
+ccc,item_not_from_one,reading,1527,,"first=(7) seq=[7, 9]"
+ccc,item_gap,reading,1527,,"item 7->9 seq=[7, 9]"
+ccc,item_gap,reading,1529,,"item 3->6 seq=[1, 2, 3, 6]"
+ccc,item_gap,reading,1544,,"item 2->1 seq=[1, 2, 1, 2]"
+ccc,item_gap,reading,1574,,"item 6->1 seq=[1, 2, 3, 4, 5, 6, 1, 2, 3, 7]"
+ccc,item_gap,reading,1598/8,,"item 6->3 seq=[1, 2, 3, 4, 5, 6, 3, 4, 5]"
+ccc,item_not_from_one,reading,1598/15,,"first=(2) seq=[2, 3]"
+ccc,item_not_from_one,reading,1598/18,,"first=(2) seq=[2, 3, 2, 3]"
+ccc,item_gap,reading,1598/18,,"item 3->2 seq=[2, 3, 2, 3]"
+ccc,item_dup,reading,1626,,"item 1 repeated seq=[1, 1, 2]"
+ccc,item_dup,reading,1635,,"item 1 repeated seq=[1, 1, 2, 3, 1, 2, 3, 4, 6, 5]"
+ccc,item_gap,reading,1639,,"item 1->3 seq=[1, 3, 4, 6]"
+ccc,item_not_from_one,reading,1641,,"first=(2) seq=[2, 5]"
+ccc,item_gap,reading,1641,,"item 2->5 seq=[2, 5]"
+ccc,item_not_from_one,reading,1650,,first=(2) seq=[2]
+ccc,item_not_from_one,reading,1661,,first=(3) seq=[3]
+ccc,header_missing,mechanical,1748,,มาตร ๑๗๔๘  ทายาทคนใดครอบครองทรัพย์มรดกซึ่งยังมิได้
+penal,item_gap,reading,7,,"item 4->3 seq=[1, 2, 3, 4, 3]"
+penal,item_gap,reading,8,,"item 2->1 seq=[1, 2, 1, 2, 3, 4, 5, 6, 7, 8]"
+penal,item_not_from_one,reading,10,,"first=(2) seq=[2, 3, 1, 2]"
+penal,item_gap,reading,10,,"item 3->1 seq=[2, 3, 1, 2]"
+penal,item_gap,reading,56,,"item 3->1 seq=[1, 2, 3, 1, 2, 3, 4, 5, 6, 7]"
+penal,item_gap,reading,74,,"item 3->2 seq=[1, 2, 3, 2, 4, 2, 5, 2, 3, 4]"
+penal,item_not_from_one,reading,77,,first=(2) seq=[2]
+penal,header_malformed,mechanical,285/2,,มาตรา ๒๘๕/  ถ้าการกระทำความผิดตามมาตรา ๒๗๖ มาตรา ๒
+penal,item_gap,reading,286,,"item 7->2 seq=[1, 2, 3, 4, 5, 6, 7, 2, 6]"
+penal,item_not_from_one,reading,357,,first=(10) seq=[10]
+penal,duplicate_id,mechanical,371,,2 rows
+penal,header_mismatch,mechanical,371,373,มาตรา ๓๗๓  ผู้ใดควบคุมดูแลบุคคลวิกลจริต ปล่อยปละละเลยให้บุคค

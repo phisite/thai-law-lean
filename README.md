@@ -1,4 +1,4 @@
-# Thai law in Lean — Phase 0
+# Thai law in Lean — Phase 0 + 1
 
 Formalizing Thai statute law in Lean 4 (core only, no Mathlib), modeled on
 [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) and
@@ -6,11 +6,11 @@ Formalizing Thai statute law in Lean 4 (core only, no Mathlib), modeled on
 statute text as kernel-checked data, rules anchored to exact quotes,
 python/Lean parser agreement, and an explicit proved-vs-reading evidence split.
 
-**Status: Phase 0 only** — corpus + parser agreement for CCC Book I.
-No legal semantics are formalized yet, and no theorem here claims a legal
-interpretation is correct.
+**Status: Phase 0 (corpus + parser agreement) and Phase 1 (fault linter) done.**
+No legal semantics are formalized yet (Phase 2), and no theorem here claims a
+legal interpretation is correct.
 
-## What Phase 0 does
+## Phase 0 — corpus + parser agreement
 
 1. `scripts/extract_book1.py` extracts CCC Book I (มาตรา 1–193) from a frozen,
    OCS-sourced CSV snapshot (see `sources/SOURCES.md`), validates that every
@@ -23,8 +23,28 @@ interpretation is correct.
 3. `ThaiLaw/Parse.lean` is an independent Lean parser for the canonical format.
 4. `ThaiLaw/ParseAgreement.lean` proves by kernel `decide` that the Lean parser
    and the Python extractor produce identical structure on the sample.
-5. `scripts/audit.py` fails the build on `sorry`/`axiom`/`native_decide`/
-   `implemented_by`/`@[extern]` anywhere in `ThaiLaw/`.
+
+## Phase 1 — cross-reference fault linter (CCC + Penal Code)
+
+`scripts/lint_refs.py` scans both frozen code snapshots (CCC: 1,864 sections;
+Penal Code: 443 sections) and writes `results/faults.csv`. `scripts/gen_faults.py`
+then generates `ThaiLaw/CorpusIds.lean` (both id lists) and `ThaiLaw/Faults.lean`
+— one kernel-`decide` theorem per mechanical finding, re-derived from raw text:
+
+| Finding (mechanical, all Lean-proved) | Count |
+|---|---|
+| CCC row id 283 whose header reads มาตรา ๓๘๓ (+ duplicate id 283) | 1 + 1 |
+| CCC header typo `มาตร` for `มาตรา` (§§798, 1748) | 2 |
+| Penal §285/2 header malformed (`มาตรา ๒๘๕/` no sub-numeral) | 1 |
+| Penal row id 371 whose header reads มาตรา ๓๗๓ (+ duplicate id 371) | 1 + 1 |
+| Dangling / cancelled intra-code section references (§§457 CCC + 411 Penal body refs checked) | 0 |
+
+Plus 47 reading-tier item-sequence candidates (inline (๑)(๒)… anomalies), most
+of which are paragraph-restart artifacts of the flattened source text (below).
+`ThaiLaw/Refs.lean` mirrors the Python reference regex in Lean (Thai/Arabic
+digits, `/sub` form, ทวิ/ตรี word forms: มาตรา ๒๗๗ ทวิ = id 277/2);
+`ThaiLaw/Fault.lean` holds the checker kinds and soundness lemmas.
+A positive control theorem proves CCC §20's reference to §1448 resolves.
 
 ## Layout
 
@@ -33,8 +53,13 @@ ThaiLaw/Basic.lean       Text (code points), Thai numerals, BE/CE Date, SectionI
 ThaiLaw/Parse.lean       canonical-format parser (structural recursion, kernel-decidable)
 ThaiLaw/CccBook1SampleData.lean   GENERATED sample raw text + expected structure
 ThaiLaw/ParseAgreement.lean       parser-agreement theorems (decide)
-scripts/extract_book1.py / test_extract.py / audit.py
-sources/                 frozen CSV snapshot + extracted canonical text (see SOURCES.md)
+ThaiLaw/Refs.lean        มาตรา reference/header extraction from text
+ThaiLaw/Fault.lean       fault kinds, header/duplicate/dangling checkers + soundness lemmas
+ThaiLaw/CorpusIds.lean   GENERATED CCC + Penal id lists
+ThaiLaw/Faults.lean      GENERATED per-finding theorems (decide) + positive control
+scripts/extract_book1.py / lint_refs.py / gen_faults.py / test_*.py / audit.py
+sources/                 frozen CSV snapshots + extracted canonical text (see SOURCES.md)
+results/faults.csv       linter findings (mechanical + reading tiers)
 ```
 
 ## Build
@@ -43,29 +68,35 @@ Requires [elan](https://leanprover.github.io/) with the toolchain pinned in
 `lean-toolchain` (Lean v4.36.0, matching taiwan-law-lean), and Python 3.
 
 Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
+(extract → lint → generate → python tests → audit → `lake build`)
 
-## Known limitations (Phase 0)
+## Known limitations
 
-- **Paragraph breaks are lost.** The source CSV flattens วรรค structure, so each
-  section is stored as a single paragraph. Recovering paragraphs/items needs the
-  OCS HTML or Royal Gazette source — Phase 1 work.
-- **Snapshot is 2021.** Book I text is stable, but the frozen corpus has not yet
-  been re-verified against the current consolidated OCS/Gazette text.
+- **Paragraph breaks are lost.** The source CSVs flatten วรรค structure, so each
+  section is stored as a single paragraph. Recovering paragraphs needs the OCS
+  HTML/Gazette source (the OCS search site is a JS SPA; the HF
+  `iapp/rag_thai_laws` mirror is an 832 MB whole-law dump). Until then,
+  item-sequence findings are low-precision reading-tier candidates and there is
+  no paragraph-granularity reference checking.
+- **Snapshots are 2021** (PyThaiNLP releases). Book I text is stable, but neither
+  corpus has been re-verified against the current consolidated OCS/Gazette text.
+  The Penal snapshot also lacks the `is-cancelled` column, so cancelled-ref
+  checking is CCC-only.
 - **Lean agreement is proven on the 11-section sample**, not all 193 sections
-  (the same code path; extending the sample is a generator change, not a parser change).
+  (the same code path; extending it is a generator change, with per-section
+  theorems to bound kernel recursion depth).
 - Thai is the only authoritative text. English glosses, if added later, are
   non-authoritative working aids.
 
 ## Roadmap
 
-- Phase 1: cross-reference fault linter over CCC + Criminal Code (dangling
-  มาตรา references, repealed-law mentions, numbering gaps) — needs paragraph
-  recovery first.
-- Phase 2: CCC Book I semantic rules (capacity §§15–27, juristic acts
-  §§149–157) with open-textured predicates (§5 good faith, §150 public order)
-  modeled as sourced data, never as decidable definitions.
+- Phase 1b: recover paragraph structure from OCS/Gazette; re-verify the frozen
+  snapshot against current OCS text; extend parser agreement to all of Book I.
+- Phase 2: CCC Book I semantic rules (capacity §§15–27, juristic acts §§149–157)
+  with open-textured predicates (§5 good faith, §150 public order) modeled as
+  sourced data, never as decidable definitions.
 
 ## License
 
-CC0-1.0 (see `LICENSE`), matching lean-us-law. The dataset is public domain
-per its source (see `sources/SOURCES.md`).
+CC0-1.0 (see `LICENSE`), matching lean-us-law. The datasets are public domain
+per their source (see `sources/SOURCES.md`).
