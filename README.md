@@ -65,6 +65,18 @@ its corpus section, and every cited section exists in `cccIds`):
   model; §151 is a theorem — validity is independent of compliance with
   non-public-order law by construction. §21 consent defect → voidable.
 
+## Phase 2 continued — prescription core (`ThaiLaw/Prescription.lean`)
+
+CCC §§193/9–193/30 computable core over corpus v2: calendar period end
+(§193/5 para. 2, incl. Feb-29 clamp), holiday rollover (§193/8, input
+predicate), periods by claim kind (§§193/30/32: 10y, 193/33: 5y, 193/34: 2y),
+interruption restart (§§193/14–15: acknowledgment and filing-type grounds;
+prior elapsed time discarded), §193/11 party-agreement irrelevance (theorem),
+§193/29 pleading requirement (theorem). Quote-anchored to `exp_193_N` corpus
+sections. Excluded and documented in the file header: §193/17 retroactive
+nullification, §§193/19–23 suspension windows, §193/35, §193/13 accrual
+variants (accrual date is an input).
+
 ## Layout
 
 ```
@@ -131,10 +143,10 @@ clause per kind per section; referential clauses yield no record.
 - Phase 1b: paragraphs recovered for the full CCC from a mirror (see
   `sources/SOURCES.md`); Gazette authoritative spot-verification remains.
   Parser agreement covers all of Book I (193 theorems, v1 shape).
-- Phase 2 (continued): prescription (§§193/1 ff.), remaining Book I capacity
-  and juristic-act rules, Criminal Code Book I elements — open-textured
-  predicates (§5 good faith, §150 public order, mens rea) stay sourced inputs,
-  never decidable definitions.
+- Phase 2 (continued): prescription suspension/retroactivity rules
+  (§§193/17–23, 193/35), remaining Book I capacity and juristic-act rules,
+  Criminal Code Book I elements — open-textured predicates (§5 good faith,
+  §150 public order, mens rea) stay sourced inputs, never decidable definitions.
 
 ## License
 
