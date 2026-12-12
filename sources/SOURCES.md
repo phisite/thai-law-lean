@@ -32,6 +32,14 @@ Retrieved: 2026-12-12.
   **0 sections differ** — see `ccc-book1-v2-diff.md`. The mirror matching the
   2021 OCS snapshot is corroboration, not authoritative re-verification
   against the Royal Gazette.
+- Full CCC: the same HTML yields 1,849 sections (all books) in
+  `ccc-full-frozen-v2.txt`. Diff vs the 2021 CSV (`ccc-full-v2-diff.md`):
+  136 sections differ after normalization (20 cosmetic — commas/footnote
+  markers; 116 substantive — e.g. §7 interest rate, §224 default interest,
+  คู่สมรส terminology replacing สามี/ภริยา); ids only in v1 are the repealed
+  range members 1275–1297 (collapsed to the 1274–1297 placeholder in v2);
+  ids only in v2: 224/1, 383 (the §283-mislabeled row, correctly id'd here),
+  1162/1, 1239/1, 1240/1–3.
 - Lean `CccBook1Data` still encodes the v1 single-paragraph shape; v2
   paragraph splits are load-bearing only for future `Loc.para` rules.
 

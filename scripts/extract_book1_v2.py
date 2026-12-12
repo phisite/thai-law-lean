@@ -61,11 +61,16 @@ class Collector(HTMLParser):
         if self._tag:
             self._buf.append(data)
 
-SEC_RE = re.compile(r"^มาตรา\s*(\d+)(?:\s*/\s*(\d+))?\s+(.*)$")
+SEC_RE = re.compile(r"^(?:มาตรา|มาตร)\s*(\d+)(?:\s*/\s*(\d+)|\s*(ทวิ|ตรี))?\s+(.*)$")
+WORD_SUB = {"ทวิ": 2, "ตรี": 3}  # dataset convention: มาตรา 277 ทวิ <-> id 277/2
+
+def _sub(m):
+    return int(m.group(2)) if m.group(2) else WORD_SUB.get(m.group(3), 0)
+
 
 def normalize(s):
     s = "".join(THAI_DIGITS.get(ch, ch) for ch in s)
-    s = re.sub(r"^มาตรา\s*\d+(?:\s*/\s*\d+)?\s*", "", s)
+    s = re.sub(r"^(?:มาตรา|มาตร)\s*\d+(?:\s*/\s*\d+)?\s*", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 def first_diff(a, b):
@@ -103,7 +108,7 @@ def main() -> int:
             continue
         m = SEC_RE.match(text)
         if m:
-            cur = (int(m.group(1)), int(m.group(2) or 0), [text])
+            cur = (int(m.group(1)), _sub(m), [text])
             sections.append(cur)
         elif cur is not None:
             cur[2].append(text)
@@ -143,6 +148,7 @@ def main() -> int:
         f"- Book span headings found: {len(headings)}; stray paragraphs before §1: {stray}",
         f"- v2 sections in Book I span: {len(sections)} (plain 1–193 present: {len([1 for n in range(1,194) if n in plain])}/193; missing: {missing}; duplicate plain ids: {dup})",
         f"- Non-plain/out-of-range sections in span: {extra}",
+        f"- Full-CCC extraction (all books, same HTML): see ccc-full-v2-diff.md",
         f"- Multi-paragraph sections: {len(multi)} of {len(sections)}; distribution: "
         + ", ".join(f"{k} paras×{v}" for k, v in sorted({c: sum(1 for _, cc in multi if cc == c) for _, c in multi}.items())),
         f"- Sections differing from v1 after normalization (Thai→Arabic digits, header stripped, whitespace collapsed): {len(diffs)} of 193",
@@ -154,6 +160,75 @@ def main() -> int:
         report.append(f"- v2 (mirror):   …{b}…")
         report.append("")
     (ROOT / "sources" / "ccc-book1-v2-diff.md").write_bytes(("\n".join(report) + "\n").encode("utf-8"))
+
+    # --- Full CCC extraction (all books, same vendored HTML) ---
+    full_sections, cur_full, stray_full = [], None, 0
+    for kind, lv, text in c.events:
+        if kind != "p":
+            continue
+        m = SEC_RE.match(text)
+        if m:
+            cur_full = (int(m.group(1)), _sub(m), [text])
+            full_sections.append(cur_full)
+        elif cur_full is not None:
+            cur_full[2].append(text)
+        else:
+            stray_full += 1
+    flines = ["@book ccc-full-v2"]
+    for base, sub, paras in full_sections:
+        flines.append(f"@s {base} {sub}")
+        for i, ptext in enumerate(paras, 1):
+            flines.append(f"@p {i} {ptext}")
+    (ROOT / "sources" / "ccc-full-frozen-v2.txt").write_bytes(("\n".join(flines) + "\n").encode("utf-8"))
+
+    with (ROOT / "sources" / "civil-and-commercial-datasets.csv").open(encoding="utf-8-sig", newline="") as f:
+        v1_multi = {}
+        for r in csv.DictReader(f):
+            a = r["article"].strip()
+            mm = re.fullmatch(r"(\d+)(?:/(\d+))?", a)
+            if mm:
+                v1_multi.setdefault((int(mm.group(1)), int(mm.group(2) or 0)), []).append((r["text"] or "").strip())
+    v2_ids = [(b, s) for b, s, _ in full_sections]
+    v2_set, v1_set = set(v2_ids), set(v1_multi)
+    only_v1 = sorted(v1_set - v2_set)
+    only_v2 = sorted(v2_set - v1_set)
+    dup_v2 = sorted({x for x in v2_set if v2_ids.count(x) > 1})
+    v2map_full = {}
+    for b, s, ps in full_sections:
+        v2map_full.setdefault((b, s), " ".join(normalize(x) for x in ps))
+    diffs_full = []
+    def cosmetic_key(x):
+        x = re.sub(r"\[\d+\]", "", x).replace(",", "")
+        return re.sub(r"\s+", " ", x).strip()
+    for pid in sorted(v1_set & v2_set):
+        cand = {normalize(t) for t in v1_multi[pid]}
+        if v2map_full[pid] not in cand:
+            a = normalize(v1_multi[pid][0]); b = v2map_full[pid]
+            i = first_diff(a, b)
+            cls = "cosmetic" if cosmetic_key(a) == cosmetic_key(b) else "substantive"
+            diffs_full.append((pid, i, a[max(0, i - 30):i + 70], b[max(0, i - 30):i + 70], cls))
+    freport = [
+        "# CCC full corpus v2 (all books) — diff vs 2021 CSV snapshot (v1)",
+        "",
+        f"- Source: same vendored matralaw mirror snapshot as Book I v2 (SHA-256 `{sha}`).",
+        f"- v2 sections: {len(full_sections)}; unique ids: {len(v2_set)}; duplicate v2 ids: {dup_v2}",
+        f"- v1 numeric ids: {len(v1_set)}",
+        f"- Ids only in v1: {only_v1}",
+        f"- Ids only in v2: {only_v2}",
+        f"- Stray paragraphs before first section: {stray_full}",
+        f"- Sections differing from every v1 row for that id (normalized): {len(diffs_full)}"
+        + f" (cosmetic={sum(1 for *_, c in diffs_full if c == 'cosmetic')}, substantive={sum(1 for *_, c in diffs_full if c == 'substantive')})",
+        "",
+    ]
+    for pid, i, a, b, cls in sorted(diffs_full, key=lambda d: d[4] != "substantive")[:60]:
+        freport.append(f"## §{pid[0]}/{pid[1]} [{cls}] (first diff at char {i})")
+        freport.append(f"- v1 (2021 CSV): …{a}…")
+        freport.append(f"- v2 (mirror):   …{b}…")
+        freport.append("")
+    if len(diffs_full) > 60:
+        freport.append(f"(_showing first 60 of {len(diffs_full)} differing sections_)")
+    (ROOT / "sources" / "ccc-full-v2-diff.md").write_bytes(("\n".join(freport) + "\n").encode("utf-8"))
+    print(f"FULL v2 sections={len(full_sections)} unique={len(v2_set)} dup={dup_v2} only_v1={len(only_v1)} only_v2={len(only_v2)} diffs={len(diffs_full)}")
 
     print(f"v2 sections={len(sections)} plain193missing={missing} dup={dup} extra={extra}")
     print(f"multi-paragraph sections={len(multi)} max_paras={max((c for _, c in multi), default=1)}")

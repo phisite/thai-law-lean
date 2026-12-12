@@ -8,11 +8,13 @@ python scripts\extract_book1_v2.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\lint_refs.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+python scripts\lint_paras.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\gen_faults.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\gen_penalties.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-python -m unittest scripts.test_extract scripts.test_lint scripts.test_corpus_v2 scripts.test_penalties
+python -m unittest scripts.test_extract scripts.test_lint scripts.test_corpus_v2 scripts.test_penalties scripts.test_lint_paras
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\audit.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

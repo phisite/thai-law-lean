@@ -96,9 +96,11 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
   2021 CSVs flatten วรรค breaks; `scripts/extract_book1_v2.py` recovers them
   from a non-official mirror (`sources/matralaw-ccc.html`, 79 multi-paragraph
   Book I sections, **0 text diffs vs v1** after normalization —
-  `sources/ccc-book1-v2-diff.md`). `ThaiLaw/CccBook1Data` still uses the v1
-  single-paragraph shape, so item-sequence linter findings stay
-  low-precision reading-tier candidates for now.
+  `sources/ccc-book1-v2-diff.md`; full CCC v2: 1,849 sections, 116 substantive
+  diffs vs 2021 — `sources/ccc-full-v2-diff.md`). `scripts/lint_paras.py`
+  checks วรรค-level refs on v2: 142 paragraph refs + 2,312 section refs,
+  **0 mechanical findings**; 19 reading-tier item anomalies remain.
+  `ThaiLaw/CccBook1Data` still uses the v1 single-paragraph shape.
 - **Snapshots are 2021** (PyThaiNLP releases). Book I text is stable, but neither
   corpus has been re-verified against the current consolidated OCS/Gazette text.
   The Penal snapshot also lacks the `is-cancelled` column, so cancelled-ref
@@ -125,9 +127,9 @@ clause per kind per section; referential clauses yield no record.
 
 ## Roadmap
 
-- Phase 1b: paragraph recovery probed 2026-12-12 — OCS API is encrypted/chunked
-  and the HF mirror lacks the CCC (see `sources/SOURCES.md`); Gazette-PDF route
-  remains. Parser agreement now covers all of Book I (193 theorems).
+- Phase 1b: paragraphs recovered for the full CCC from a mirror (see
+  `sources/SOURCES.md`); Gazette authoritative spot-verification remains.
+  Parser agreement covers all of Book I (193 theorems, v1 shape).
 - Phase 2 (continued): prescription (§§193/1 ff.), remaining Book I capacity
   and juristic-act rules, Criminal Code Book I elements — open-textured
   predicates (§5 good faith, §150 public order, mens rea) stay sourced inputs,
