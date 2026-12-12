@@ -2,3 +2,9 @@
 __pycache__/
 *.olean
 inspect_out.txt
+scripts/probe_*.py
+scripts/inspect_*.py
+scripts/patch_*.py
+scripts/read_*.py
+scripts/show_*.py
+scripts/thai_dump.txt
