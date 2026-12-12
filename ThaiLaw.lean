@@ -2,6 +2,7 @@ import ThaiLaw.Basic
 import ThaiLaw.Parse
 import ThaiLaw.CccBook1SampleData
 import ThaiLaw.ParseAgreement
+import ThaiLaw.CccBook1Data
 import ThaiLaw.Refs
 import ThaiLaw.Fault
 import ThaiLaw.CorpusIds

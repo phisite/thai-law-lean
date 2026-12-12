@@ -22,7 +22,9 @@ legal interpretation is correct.
    Python parser and checks it reproduces the CSV rows exactly.
 3. `ThaiLaw/Parse.lean` is an independent Lean parser for the canonical format.
 4. `ThaiLaw/ParseAgreement.lean` proves by kernel `decide` that the Lean parser
-   and the Python extractor produce identical structure on the sample.
+   and the Python extractor produce identical structure on the sample, and
+   `ThaiLaw/CccBook1Data.lean` (generated) proves it per-section for **all 193
+   Book I sections** (`Parse.parse raw_N = [exp_N]`, 193 theorems).
 
 ## Phase 1 — cross-reference fault linter (CCC + Penal Code)
 
@@ -52,6 +54,7 @@ A positive control theorem proves CCC §20's reference to §1448 resolves.
 ThaiLaw/Basic.lean       Text (code points), Thai numerals, BE/CE Date, SectionId, Section, Loc
 ThaiLaw/Parse.lean       canonical-format parser (structural recursion, kernel-decidable)
 ThaiLaw/CccBook1SampleData.lean   GENERATED sample raw text + expected structure
+ThaiLaw/CccBook1Data.lean         GENERATED per-section raw/expected + 193 agreement theorems
 ThaiLaw/ParseAgreement.lean       parser-agreement theorems (decide)
 ThaiLaw/Refs.lean        มาตรา reference/header extraction from text
 ThaiLaw/Fault.lean       fault kinds, header/duplicate/dangling checkers + soundness lemmas
@@ -82,9 +85,9 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
   corpus has been re-verified against the current consolidated OCS/Gazette text.
   The Penal snapshot also lacks the `is-cancelled` column, so cancelled-ref
   checking is CCC-only.
-- **Lean agreement is proven on the 11-section sample**, not all 193 sections
-  (the same code path; extending it is a generator change, with per-section
-  theorems to bound kernel recursion depth).
+- **Parser agreement is proven per-section for all of Book I** (193 theorems);
+  there is no single whole-corpus `decide` (kernel recursion/heartbeat limits
+  require the per-section statements).
 - Thai is the only authoritative text. English glosses, if added later, are
   non-authoritative working aids.
 
