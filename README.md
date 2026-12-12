@@ -109,6 +109,20 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
 - Thai is the only authoritative text. English glosses, if added later, are
   non-authoritative working aids.
 
+## Data policy (scaling)
+
+Book I (Phase 0/1b) embeds full section texts in Lean for parser agreement —
+a one-off that does not scale (≈620 KB generated file). Beyond Book I, Lean
+generated data carries **ids and derived values only** (e.g.
+`ThaiLaw/Penalties.lean`: 295 section ids with parsed penalty bounds, no
+statute texts). Full texts stay in the Python-side corpus.
+
+Phase 2 continuation: `scripts/gen_penalties.py` parses concrete penalty
+clauses (Thai word numerals: จำคุกตั้งแต่/ไม่เกิน, ปรับ…) from the Penal Code
+snapshot into bounds records keyed by header id, with the Lean theorem
+`penal_bounds_sane` (every lower ≤ upper) kernel-checked. First concrete
+clause per kind per section; referential clauses yield no record.
+
 ## Roadmap
 
 - Phase 1b: paragraph recovery probed 2026-12-12 — OCS API is encrypted/chunked

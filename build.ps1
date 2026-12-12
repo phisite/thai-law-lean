@@ -10,7 +10,9 @@ python scripts\lint_refs.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\gen_faults.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-python -m unittest scripts.test_extract scripts.test_lint scripts.test_corpus_v2
+python scripts\gen_penalties.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+python -m unittest scripts.test_extract scripts.test_lint scripts.test_corpus_v2 scripts.test_penalties
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\audit.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
