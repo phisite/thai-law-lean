@@ -18,7 +18,7 @@ class TestFaultsV2(unittest.TestCase):
         with (ROOT / "results" / "faults-v2.csv").open(encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         counts = collections.Counter(r["kind"] for r in rows)
-        self.assertEqual(counts, {"item_gap_para": 17, "item_dup_para": 2})
+        self.assertEqual(counts, {"item_gap_para": 20, "item_dup_para": 3})
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

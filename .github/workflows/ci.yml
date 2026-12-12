@@ -11,6 +11,7 @@ jobs:
           python3 scripts/extract_book1.py
           python3 scripts/extract_book1_v2.py
           python3 scripts/extract_ccc_v3.py
+          python3 scripts/extract_penalties_v3.py
           python3 scripts/lint_refs.py
           python3 scripts/lint_paras.py
           python3 scripts/gen_faults.py

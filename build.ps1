@@ -8,6 +8,8 @@ python scripts\extract_book1_v2.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\extract_ccc_v3.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+python scripts\extract_penalties_v3.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\lint_refs.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\lint_paras.py

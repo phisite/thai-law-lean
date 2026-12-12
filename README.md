@@ -114,12 +114,10 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
   **0 mechanical findings**; 19 reading-tier item anomalies remain.
   Lean `CccBook1Data` is generated from official corpus v3 (228 sections
   incl. §§193/1–35, real paragraphs).
-- **Snapshots are 2021; official spot-check done 2026-12-12.** Krisdika SPA
-  excerpts corroborate the mirror on all sampled substantive diffs
-  (`sources/ocs-spotcheck-2026-12-12.md`); full-corpus Gazette verification
-  remains future work.
-  The Penal snapshot also lacks the `is-cancelled` column, so cancelled-ref
-  checking is CCC-only.
+- **Both codes now have official v3 corpora** (Krisdika SPA DOM captures,
+  2026-12-12): CCC 1,849 sections, Penal 448. The 2021 CSV snapshots remain
+  only as diff baselines. Full-corpus Gazette-PDF verification remains
+  future work (`sources/ocs-spotcheck-2026-12-12.md`).
 - **Parser agreement is proven per-section for all of Book I** (228 theorems);
   there is no single whole-corpus `decide` (kernel recursion/heartbeat limits
   require the per-section statements).
@@ -131,7 +129,7 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
 Book I (Phase 0/1b) embeds full section texts in Lean for parser agreement —
 a one-off that does not scale (≈620 KB generated file). Beyond Book I, Lean
 generated data carries **ids and derived values only** (e.g.
-`ThaiLaw/Penalties.lean`: 295 section ids with parsed penalty bounds, no
+`ThaiLaw/Penalties.lean`: 299 section ids with parsed penalty bounds, no
 statute texts). Full texts stay in the Python-side corpus.
 
 Phase 2 continuation: `scripts/gen_penalties.py` parses concrete penalty

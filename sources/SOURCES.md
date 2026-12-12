@@ -70,6 +70,22 @@ v3) is possible via the same browser route when needed.
   `ccc-book1-frozen-v3.txt` (228 sections, official paragraph shape);
   two prescription quotes were re-anchored to official spacing.
 
+## Penal Code v3 capture (official Krisdika DOM, 2026-12-12)
+
+- File: `krisdika-penal-dom.jsonl` (SHA-256
+  `4b8cf4ef3f6988b64f3d871a94b8c924a823e9c741aacd53fdf81802fccaa762`), Krisdika SPA doc
+  `K2dTMURyaDllOXJVWVZqZGJLK09pdz09`, captured via real browser (same DOM
+  method as CCC v3; center-styled headings excluded). Penal SPA layout
+  differs: enactment act + table of contents precede the code, and
+  amendment acts are appended after §398 — the extractor slices
+  second-§1 to first-§398.
+- `scripts/extract_penalties_v3.py` emits `penal-frozen-v3.txt` (448 sections)
+  and `penal-v3-diff.md`: vs 2021 CSV 195 differing (167 cosmetic, 28
+  substantive — incl. §§73–74 age thresholds 10→12 years); ids only in v3:
+  284/1–4, 373. `scripts/gen_penalties.py` now parses bounds from v3
+  (299 records), and `scripts/lint_paras.py` lints both v3 corpora
+  (0 mechanical findings).
+
 ## Derived frozen text (Phase 0)
 
 - `ccc-book1-frozen.txt`: canonical format (`@book`/`@s`/`@p` lines, LF endings,
