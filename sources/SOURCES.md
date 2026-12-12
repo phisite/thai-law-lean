@@ -53,6 +53,22 @@ all corroborated officially; §798's `มาตร` typo is a secondary-source
 artifact (official header is correct). Full official-text capture (corpus
 v3) is possible via the same browser route when needed.
 
+## Corpus v3 capture (official Krisdika DOM, 2026-12-12)
+
+- File: `krisdika-ccc-dom.jsonl` (SHA-256
+  `71491e9398dfc2a910fb0201d65854f22832a9670462c1058af73f052ac4ebf3`):
+  `{style, text}` per `.preview-html p` element of the Krisdika SPA doc
+  `Qko1NGNVa1FhMG9hTTNGcU9sTGxydz09`, captured via real browser.
+  Center-styled paragraphs are SPA headings and are excluded by the extractor.
+- `scripts/extract_ccc_v3.py` emits `ccc-full-frozen-v3.txt` (1,849 sections)
+  and `ccc-book1-frozen-v3.txt` (228), plus `ccc-v3-diff.md`:
+  vs v1 (2021 CSV) 585 differing (317 cosmetic, 268 substantive);
+  vs v2 (mirror) 543 differing (352 cosmetic, 191 substantive — mirror
+  editorial wording variants vs official text). Official §798 header is
+  correct (`มาตรา ๗๙๘`); both secondary sources carry the `มาตร` typo.
+- Lean `CccBook1Data` regeneration from v3 is the next step (still v2-shaped
+  as of this commit).
+
 ## Derived frozen text (Phase 0)
 
 - `ccc-book1-frozen.txt`: canonical format (`@book`/`@s`/`@p` lines, LF endings,
