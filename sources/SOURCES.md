@@ -44,6 +44,15 @@ Retrieved: 2026-12-12.
   v2 Book I span (228 sections incl. §§193/1–35, real paragraph shape);
   one parser-agreement theorem per section.
 
+## Official spot-check (2026-12-12)
+
+`ocs-spotcheck-2026-12-12.md`: Krisdika SPA rendered in a real browser
+(doc `Qko1NGNVa1FhMG9hTTNGcU9sTGxydz09`, found via ocs.go.th/searchlaw).
+Mirror diffs sampled (§§7, 43, 224, 383, 798, 1240/1, 193/14, §15 control)
+all corroborated officially; §798's `มาตร` typo is a secondary-source
+artifact (official header is correct). Full official-text capture (corpus
+v3) is possible via the same browser route when needed.
+
 ## Derived frozen text (Phase 0)
 
 - `ccc-book1-frozen.txt`: canonical format (`@book`/`@s`/`@p` lines, LF endings,

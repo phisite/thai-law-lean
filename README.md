@@ -114,11 +114,13 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
   **0 mechanical findings**; 19 reading-tier item anomalies remain.
   Lean `CccBook1Data` is generated from v2 (228 sections incl. §§193/1–35,
   real paragraphs).
-- **Snapshots are 2021** (PyThaiNLP releases). Book I text is stable, but neither
-  corpus has been re-verified against the current consolidated OCS/Gazette text.
+- **Snapshots are 2021; official spot-check done 2026-12-12.** Krisdika SPA
+  excerpts corroborate the mirror on all sampled substantive diffs
+  (`sources/ocs-spotcheck-2026-12-12.md`); full-corpus Gazette verification
+  remains future work.
   The Penal snapshot also lacks the `is-cancelled` column, so cancelled-ref
   checking is CCC-only.
-- **Parser agreement is proven per-section for all of Book I** (193 theorems);
+- **Parser agreement is proven per-section for all of Book I** (228 theorems);
   there is no single whole-corpus `decide` (kernel recursion/heartbeat limits
   require the per-section statements).
 - Thai is the only authoritative text. English glosses, if added later, are
@@ -141,8 +143,8 @@ clause per kind per section; referential clauses yield no record.
 ## Roadmap
 
 - Phase 1b: paragraphs recovered for the full CCC from a mirror (see
-  `sources/SOURCES.md`); Gazette authoritative spot-verification remains.
-  Parser agreement covers all of Book I (193 theorems, v1 shape).
+  `sources/SOURCES.md`); official Krisdika spot-check corroborates sampled
+  diffs. Parser agreement covers all of Book I (228 theorems, v2 shape).
 - Phase 2 (continued): prescription suspension/retroactivity rules
   (§§193/17–23, 193/35), remaining Book I capacity and juristic-act rules,
   Criminal Code Book I elements — open-textured predicates (§5 good faith,
