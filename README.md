@@ -135,6 +135,13 @@ generated data carries **ids and derived values only** (e.g.
 `ThaiLaw/Penalties.lean`: 299 section ids with parsed penalty bounds, no
 statute texts). Full texts stay in the Python-side corpus.
 
+**Deterministic pipeline (no LLM readings).** Given the vendored inputs
+(CSV snapshots, mirror HTML, Krisdika DOM captures), every extractor,
+linter and generator is a deterministic program: `scripts/check_determinism.py`
+re-runs the whole Python pipeline and verifies all generated artifacts are
+byte-identical. Reading-tier findings are deterministic regex candidates
+whose *legal significance* is unconfirmed — not machine-generated readings.
+
 Phase 2 continuation: `scripts/gen_penalties.py` parses concrete penalty
 clauses (Thai word numerals: จำคุกตั้งแต่/ไม่เกิน, ปรับ…) from the Penal Code
 snapshot into bounds records keyed by header id, with the Lean theorem
