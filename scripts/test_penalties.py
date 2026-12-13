@@ -28,6 +28,12 @@ class TestSnapshot(unittest.TestCase):
             if r["fmin"] is not None and r["fmax"] is not None:
                 self.assertLessEqual(r["fmin"], r["fmax"])
 
+    def test_penal_book1_data_generated(self):
+        lean = (ROOT / "ThaiLaw" / "PenalBook1Data.lean").read_text(encoding="utf-8")
+        self.assertEqual(lean.count("def exp_"), 5)
+        for n in (59, 73, 74, 75, 80):
+            self.assertIn(f"def exp_{n} ", lean)
+
     def test_lean_file_pinned(self):
         lean = (ROOT / "ThaiLaw" / "Penalties.lean").read_text(encoding="utf-8")
         self.assertIn("penalBounds.length = 299", lean)

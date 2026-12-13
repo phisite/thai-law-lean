@@ -10,3 +10,5 @@ import ThaiLaw.Faults
 import ThaiLaw.Rules
 import ThaiLaw.Penalties
 import ThaiLaw.Prescription
+import ThaiLaw.PenalBook1Data
+import ThaiLaw.PenalBook1

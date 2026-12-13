@@ -80,6 +80,18 @@ never shortening), §193/35 acknowledgment-claim deadline. Remaining
 exclusions in the file header: §193/13 accrual variants (accrual date is
 an input), §193/16, §193/6 part-months.
 
+## Phase 2 continued — Penal Code Book I pilot (`ThaiLaw/PenalBook1.lean`)
+
+Deterministic route: decidable functions over typed input facts from the
+official v3 Penal corpus, no LLM-derived classifications. Age bands for
+§§73–75 in completed years (≤12 exempt, 13–15 measures only, 16–17
+discretionary, ≥18 adult — boundary convention documented in the file),
+§59 mens rea (intent required unless negligence/strict liability is
+prescribed; mistake of element fact negates intent), §80 attempt
+definition with two-thirds penalty scaling over `Penalties.lean` bounds.
+Targeted section texts (59, 73, 74, 75, 80) are generated into
+`ThaiLaw/PenalBook1Data.lean`; quotes are kernel-checked against them.
+
 ## Layout
 
 ```

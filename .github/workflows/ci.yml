@@ -16,5 +16,7 @@ jobs:
           python3 scripts/lint_paras.py
           python3 scripts/gen_faults.py
           python3 scripts/gen_penalties.py
+          python3 scripts/gen_penal_book1.py
+          python3 scripts/check_determinism.py
           python3 -m unittest scripts.test_extract scripts.test_lint scripts.test_corpus_v2 scripts.test_penalties scripts.test_lint_paras scripts.test_corpus_v3
           python3 scripts/audit.py
