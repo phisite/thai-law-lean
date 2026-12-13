@@ -30,8 +30,8 @@ class TestSnapshot(unittest.TestCase):
 
     def test_penal_book1_data_generated(self):
         lean = (ROOT / "ThaiLaw" / "PenalBook1Data.lean").read_text(encoding="utf-8")
-        self.assertEqual(lean.count("def exp_"), 5)
-        for n in (59, 73, 74, 75, 80):
+        self.assertEqual(lean.count("def exp_"), 8)
+        for n in (59, 65, 66, 67, 73, 74, 75, 80):
             self.assertIn(f"def exp_{n} ", lean)
 
     def test_lean_file_pinned(self):

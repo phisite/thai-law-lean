@@ -6,7 +6,7 @@ full Penal texts stay in the Python-side corpus."""
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-WANT = [(59, 0), (73, 0), (74, 0), (75, 0), (80, 0)]
+WANT = [(59, 0), (65, 0), (66, 0), (67, 0), (73, 0), (74, 0), (75, 0), (80, 0)]
 
 def nat_list(s):
     nums = [str(ord(ch)) for ch in s]

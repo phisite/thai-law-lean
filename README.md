@@ -89,7 +89,9 @@ discretionary, ≥18 adult — boundary convention documented in the file),
 §59 mens rea (intent required unless negligence/strict liability is
 prescribed; mistake of element fact negates intent), §80 attempt
 definition with two-thirds penalty scaling over `Penalties.lean` bounds.
-Targeted section texts (59, 73, 74, 75, 80) are generated into
+Exemptions (§§65–67: mental disorder, intoxication defence limits,
+necessity) and §75 halving (`scaleHalf`) are included, combined in
+`finallyPunishable`. Targeted section texts (59, 65–67, 73–75, 80) are generated into
 `ThaiLaw/PenalBook1Data.lean`; quotes are kernel-checked against them.
 
 ## Layout

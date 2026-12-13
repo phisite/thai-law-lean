@@ -25,6 +25,12 @@ Contents:
 * Mens rea (§59): intent required unless the statute prescribes negligence
   liability or strict liability (both inputs); mistake of element fact
   negates intent (para. 3).
+* Exemptions (§§65–67): mental disorder / intoxication-without-knowledge-or-
+  forced (§§65–66, partial capability defeats exemption and only opens
+  discretionary reduction), necessity (§67, proportionality input).
+  `finallyPunishable` combines mens rea, exemptions and the age outcome;
+  §59/§§65–67 court discretion (§66 tail, §75) stays an input flag.
+* §75 halving: `scaleHalf` over penalty bounds (floor division).
 * Attempt (§80): begun execution without completion/result; penalty scaled
   to two-thirds of the completed-offence bounds (numeric bounds only —
   life/death flags are carried unchanged, a documented pilot limit).
@@ -50,6 +56,9 @@ def penalBook1Rules : List Rules.Rule := [
   ⟨th!"s75", Loc.sec ⟨75, 0⟩, th!"ผู้ใดอายุกว่าสิบห้าปีแต่ต่ำกว่าสิบแปดปี กระทำการอันกฎหมายบัญญัติเป็นความผิด ให้ศาลพิจารณาถึงความรู้ผิดชอบและสิ่งอื่นทั้งปวงเกี่ยวกับผู้นั้น"⟩,
   ⟨th!"s80p1", Loc.sec ⟨80, 0⟩, th!"ผู้ใดลงมือกระทำความผิดแต่กระทำไปไม่ตลอด หรือกระทำไปตลอดแล้วแต่การกระทำนั้นไม่บรรลุผลผู้นั้นพยายามกระทำความผิด"⟩,
   ⟨th!"s80p2", Loc.sec ⟨80, 0⟩, th!"ผู้ใดพยายามกระทำความผิด ผู้นั้นต้องระวางโทษสองในสามส่วนของโทษที่กฎหมายกำหนดไว้สำหรับความผิดนั้น"⟩,
+  ⟨th!"s65", Loc.sec ⟨65, 0⟩, th!"ผู้ใดกระทำความผิดในขณะไม่สามารถรู้ผิดชอบหรือไม่สามารถบังคับตนเองได้เพราะมีจิตบกพร่อง โรคจิตหรือจิตฟั่นเฟือน ผู้นั้นไม่ต้องรับโทษสำหรับความผิดนั้น"⟩,
+  ⟨th!"s66", Loc.sec ⟨66, 0⟩, th!"ความมึนเมาเพราะเสพสุราหรือสิ่งเมาอย่างอื่นจะยกขึ้นเป็นข้อแก้ตัวตามมาตรา ๖๕ ไม่ได้ เว้นแต่ความมึนเมานั้นจะได้เกิดโดยผู้เสพไม่รู้ว่าสิ่งนั้นจะทำให้มึนเมา หรือได้เสพโดยถูกขืนใจให้เสพ"⟩,
+  ⟨th!"s67p3", Loc.sec ⟨67, 0⟩, th!"ถ้าการกระทำนั้นไม่เป็นการเกินสมควรแก่เหตุแล้ว ผู้นั้นไม่ต้องรับโทษ"⟩,
 ]
 
 theorem penal_book1_loc_in_penal :
@@ -129,6 +138,13 @@ structure OffenceFacts where
   begunExecution : Bool
   completedAct : Bool
   achievedResult : Bool
+  intoxicated : Bool
+  intoxicationInvoluntary : Bool
+  cannotKnowOrControl : Bool
+  partiallyCapable : Bool
+  necessityGround : Bool
+  disproportionate : Bool
+  courtPunishes75 : Bool
 deriving DecidableEq, Repr
 
 /-- §59 para. 3: unawareness of an element fact negates intent attribution. -/
@@ -165,11 +181,11 @@ theorem mistake_negates_intent {f : OffenceFacts} (h : f.mensRea = MensRea.inten
   simp [criminallyLiable, effectiveMensRea, h, hm, hs]
 
 theorem attempt_example :
-    isAttempt ⟨MensRea.intent, false, false, false, true, true, false⟩ = true := by decide
+    isAttempt ⟨MensRea.intent, false, false, false, true, true, false, false, false, false, false, false, false, false⟩ = true := by decide
 theorem completed_example :
-    isAttempt ⟨MensRea.intent, false, false, false, true, true, true⟩ = false := by decide
+    isAttempt ⟨MensRea.intent, false, false, false, true, true, true, false, false, false, false, false, false, false⟩ = false := by decide
 theorem not_begun_example :
-    isAttempt ⟨MensRea.intent, false, false, false, false, false, false⟩ = false := by decide
+    isAttempt ⟨MensRea.intent, false, false, false, false, false, false, false, false, false, false, false, false, false⟩ = false := by decide
 
 /-- §80 para. 2 scaling: two-thirds of the numeric bounds (Nat division).
 Life/death flags are carried unchanged (pilot limit, see module doc). -/
@@ -190,5 +206,117 @@ theorem theft_attempt_example :
     (findBounds ⟨334, 0⟩ penalBounds).map scaleAttempt =
       some ⟨⟨334, 0⟩, none, some 2, none, some 40000, false, false⟩ := by
   decide
+
+/-- §65 para. 1 incapacity (fully unable to know right/wrong or control oneself),
+defeated by partial capability (§65 para. 2). -/
+def incapable (f : OffenceFacts) : Bool :=
+  f.cannotKnowOrControl && !f.partiallyCapable
+
+/-- §§65–66 exemption: incapacity, unless voluntary intoxication bars the
+§65 defence (§66); involuntary intoxication (unaware or forced) preserves it. -/
+def exempt65 (f : OffenceFacts) : Bool :=
+  incapable f && (!f.intoxicated || f.intoxicationInvoluntary)
+
+/-- §67 necessity: ground present and act not disproportionate. -/
+def exempt67 (f : OffenceFacts) : Bool :=
+  f.necessityGround && !f.disproportionate
+
+def isExempt (f : OffenceFacts) : Bool :=
+  exempt65 f || exempt67 f
+
+theorem mental_exempt {f : OffenceFacts} (h1 : f.cannotKnowOrControl = true)
+    (h2 : f.partiallyCapable = false) (h3 : f.intoxicated = false) :
+    exempt65 f = true := by
+  simp [exempt65, incapable, h1, h2, h3]
+
+theorem voluntary_intoxication_blocks {f : OffenceFacts}
+    (h1 : f.cannotKnowOrControl = true) (h2 : f.partiallyCapable = false)
+    (h3 : f.intoxicated = true) (h4 : f.intoxicationInvoluntary = false) :
+    exempt65 f = false := by
+  simp [exempt65, incapable, h1, h2, h3, h4]
+
+theorem involuntary_intoxication_exempts {f : OffenceFacts}
+    (h1 : f.cannotKnowOrControl = true) (h2 : f.partiallyCapable = false)
+    (h3 : f.intoxicated = true) (h4 : f.intoxicationInvoluntary = true) :
+    exempt65 f = true := by
+  simp [exempt65, incapable, h1, h2, h3, h4]
+
+theorem partial_capability_no_exempt65 {f : OffenceFacts} (h : f.partiallyCapable = true) :
+    exempt65 f = false := by
+  simp [exempt65, incapable, h]
+
+theorem necessity_exempts {f : OffenceFacts} (h1 : f.necessityGround = true)
+    (h2 : f.disproportionate = false) : exempt67 f = true := by
+  simp [exempt67, h1, h2]
+
+theorem necessity_disproportionate_no_exempt {f : OffenceFacts}
+    (h1 : f.necessityGround = true) (h2 : f.disproportionate = true) :
+    exempt67 f = false := by
+  simp [exempt67, h1, h2]
+
+/-- Combined outcome: mens rea liability, no exemption, and age band permits
+punishment (§75 discretion is the `courtPunishes75` input). -/
+def finallyPunishable (birth act : Date) (f : OffenceFacts) : Bool :=
+  criminallyLiable f && !isExempt f &&
+    (match ageOutcome birth act with
+     | AgeOutcome.exempt => false
+     | AgeOutcome.measuresOnly => false
+     | AgeOutcome.discretionary => f.courtPunishes75
+     | AgeOutcome.adult => true)
+
+theorem child_exempt_never_finally {birth act : Date} {f : OffenceFacts}
+    (h : ageOutcome birth act = AgeOutcome.exempt) :
+    finallyPunishable birth act f = false := by
+  simp [finallyPunishable, h]
+
+theorem adult_liable_when_not_exempt {birth act : Date} {f : OffenceFacts}
+    (h : ageOutcome birth act = AgeOutcome.adult)
+    (hl : criminallyLiable f = true) (he : isExempt f = false) :
+    finallyPunishable birth act f = true := by
+  simp [finallyPunishable, h, hl, he]
+
+theorem finally_example_adult :
+    finallyPunishable ⟨2000, 1, 1⟩ ⟨2020, 1, 1⟩
+      ⟨MensRea.intent, false, false, false, true, true, true, false, false, false, false, false, false, false⟩ = true := by
+  decide
+theorem finally_example_child :
+    finallyPunishable ⟨2015, 1, 1⟩ ⟨2020, 1, 1⟩
+      ⟨MensRea.intent, false, false, false, true, true, true, false, false, false, false, false, false, false⟩ = false := by
+  decide
+theorem finally_example_mental_exempt :
+    finallyPunishable ⟨2000, 1, 1⟩ ⟨2020, 1, 1⟩
+      ⟨MensRea.intent, false, false, false, true, true, true, false, false, true, false, false, false, false⟩ = false := by
+  decide
+theorem finally_example_75_discretion :
+    finallyPunishable ⟨2005, 1, 1⟩ ⟨2022, 1, 1⟩
+      ⟨MensRea.intent, false, false, false, true, true, true, false, false, false, false, false, false, true⟩ = true := by
+  decide
+
+/-- §75 halving of numeric bounds (floor division; odd amounts round down). -/
+def scaleHalfBound : Option Nat -> Option Nat
+  | none => none
+  | some m => some (m / 2)
+
+def scaleHalf (b : PenaltyBounds) : PenaltyBounds :=
+  ⟨b.sec, scaleHalfBound b.prisonMin, scaleHalfBound b.prisonMax,
+   scaleHalfBound b.fineMin, scaleHalfBound b.fineMax, b.life, b.death⟩
+
+theorem half_le (m : Nat) : m / 2 ≤ m := Nat.div_le_self m 2
+
+theorem theft75_example :
+    (findBounds ⟨334, 0⟩ penalBounds).map scaleHalf =
+      some ⟨⟨334, 0⟩, none, some 1, none, some 30000, false, false⟩ := by
+  decide
+
+theorem quote_s65 :
+    Rules.containsText (paraTextAt PenalBook1Data.exp_65 0) (Rules.nthOr Rules.dummyRule penalBook1Rules 7).quote = true := by
+  decide
+theorem quote_s66 :
+    Rules.containsText (paraTextAt PenalBook1Data.exp_66 0) (Rules.nthOr Rules.dummyRule penalBook1Rules 8).quote = true := by
+  decide
+theorem quote_s67p3 :
+    Rules.containsText (paraTextAt PenalBook1Data.exp_67 3) (Rules.nthOr Rules.dummyRule penalBook1Rules 9).quote = true := by
+  decide
+
 
 end PenalBook1
