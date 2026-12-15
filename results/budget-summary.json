@@ -1,0 +1,207 @@
+{
+  "units": "100 baht; 1 million baht = 10,000 units",
+  "fiscal_year_be": 2568,
+  "totals_units": {
+    "group_total": 37527000000,
+    "strategy_total": 37527000000,
+    "tx_total": 36298126464,
+    "gap": 1228873536,
+    "tx_recurrent": 26668130754,
+    "tx_capital": 9629995710,
+    "missing_dept_total": 1228873536,
+    "missing_list_total": 1228873536,
+    "dept_strat_total": 37527000000,
+    "dept_tx_total": 36298126464
+  },
+  "counts": {
+    "strategy_rows": 3334,
+    "transaction_rows": 2963,
+    "strategy_departments": 2985,
+    "transaction_departments": 2963,
+    "missing_departments": 22
+  },
+  "gap_million_baht": "122887.3536",
+  "missing_departments": [
+    {
+      "code": "17006",
+      "ministry_code": "17000",
+      "ministry": "กระทรวงแรงงาน",
+      "department": "สำนักงานประกันสังคม",
+      "amount_million_baht": "62314.7202",
+      "amount_units": 623147202
+    },
+    {
+      "code": "50703",
+      "ministry_code": "50000",
+      "ministry": "รัฐวิสาหกิจ",
+      "department": "ธนาคารเพื่อการเกษตรและสหกรณ์การเกษตร",
+      "amount_million_baht": "28476.1895",
+      "amount_units": 284761895
+    },
+    {
+      "code": "56001",
+      "ministry_code": "56000",
+      "ministry": "ส่วนราชการในพระองค์",
+      "department": "ส่วนราชการในพระองค์",
+      "amount_million_baht": "8475",
+      "amount_units": 84750000
+    },
+    {
+      "code": "50711",
+      "ministry_code": "50000",
+      "ministry": "รัฐวิสาหกิจ",
+      "department": "บรรษัทประกันสินเชื่ออุตสาหกรรมขนาดย่อม",
+      "amount_million_baht": "8275.6866",
+      "amount_units": 82756866
+    },
+    {
+      "code": "80609",
+      "ministry_code": "80000",
+      "ministry": "ทุนหมุนเวียน",
+      "department": "กองทุนเงินให้กู้ยืมเพื่อการศึกษา",
+      "amount_million_baht": "4572.9829",
+      "amount_units": 45729829
+    },
+    {
+      "code": "50602",
+      "ministry_code": "50000",
+      "ministry": "รัฐวิสาหกิจ",
+      "department": "การประปาส่วนภูมิภาค",
+      "amount_million_baht": "4510.2927",
+      "amount_units": 45102927
+    },
+    {
+      "code": "50301",
+      "ministry_code": "50000",
+      "ministry": "รัฐวิสาหกิจ",
+      "department": "การทางพิเศษแห่งประเทศไทย",
+      "amount_million_baht": "1965.1008",
+      "amount_units": 19651008
+    },
+    {
+      "code": "50704",
+      "ministry_code": "50000",
+      "ministry": "รัฐวิสาหกิจ",
+      "department": "ธนาคารออมสิน",
+      "amount_million_baht": "1129.7908",
+      "amount_units": 11297908
+    },
+    {
+      "code": "80602",
+      "ministry_code": "80000",
+      "ministry": "ทุนหมุนเวียน",
+      "department": "กองทุนฟื้นฟูและพัฒนาเกษตรกร",
+      "amount_million_baht": "1126.3644",
+      "amount_units": 11263644
+    },
+    {
+      "code": "80603",
+      "ministry_code": "80000",
+      "ministry": "ทุนหมุนเวียน",
+      "department": "กองทุนการออมแห่งชาติ",
+      "amount_million_baht": "656.629",
+      "amount_units": 6566290
+    },
+    {
+      "code": "03012",
+      "ministry_code": "03000",
+      "ministry": "กระทรวงการคลัง",
+      "department": "สำนักงานความร่วมมือพัฒนาเศรษฐกิจกับประเทศเพื่อนบ้าน (องค์การมหาชน)",
+      "amount_million_baht": "226",
+      "amount_units": 2260000
+    },
+    {
+      "code": "23073",
+      "ministry_code": "23000",
+      "ministry": "กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม",
+      "department": "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์  วิจัยและนวัตกรรม",
+      "amount_million_baht": "213.9759",
+      "amount_units": 2139759
+    },
+    {
+      "code": "01027",
+      "ministry_code": "01000",
+      "ministry": "สำนักนายกรัฐมนตรี",
+      "department": "สำนักงานคณะกรรมการสุขภาพแห่งชาติ",
+      "amount_million_baht": "198.6179",
+      "amount_units": 1986179
+    },
+    {
+      "code": "50110",
+      "ministry_code": "50000",
+      "ministry": "รัฐวิสาหกิจ",
+      "department": "การยางแห่งประเทศไทย",
+      "amount_million_baht": "187.5897",
+      "amount_units": 1875897
+    },
+    {
+      "code": "80606",
+      "ministry_code": "80000",
+      "ministry": "ทุนหมุนเวียน",
+      "department": "กองทุนยุติธรรม",
+      "amount_million_baht": "160",
+      "amount_units": 1600000
+    },
+    {
+      "code": "20310",
+      "ministry_code": "20000",
+      "ministry": "กระทรวงศึกษาธิการ",
+      "department": "สำนักงานคณะกรรมการส่งเสริมสวัสดิการและสวัสดิภาพครูและบุคลากรทางการศึกษา",
+      "amount_million_baht": "133.3086",
+      "amount_units": 1333086
+    },
+    {
+      "code": "80604",
+      "ministry_code": "80000",
+      "ministry": "ทุนหมุนเวียน",
+      "department": "กองทุนจัดรูปที่ดินเพื่อพัฒนาพื้นที่",
+      "amount_million_baht": "80",
+      "amount_units": 800000
+    },
+    {
+      "code": "50601",
+      "ministry_code": "50000",
+      "ministry": "รัฐวิสาหกิจ",
+      "department": "การประปานครหลวง",
+      "amount_million_baht": "41.865",
+      "amount_units": 418650
+    },
+    {
+      "code": "21012",
+      "ministry_code": "21000",
+      "ministry": "กระทรวงสาธารณสุข",
+      "department": "โรงพยาบาลบ้านแพ้ว (องค์การมหาชน)",
+      "amount_million_baht": "40.2506",
+      "amount_units": 402506
+    },
+    {
+      "code": "50314",
+      "ministry_code": "50000",
+      "ministry": "รัฐวิสาหกิจ",
+      "department": "บริษัท  ขนส่ง   จำกัด",
+      "amount_million_baht": "39.0294",
+      "amount_units": 390294
+    },
+    {
+      "code": "7576X",
+      "ministry_code": "75000",
+      "ministry": "องค์กรปกครองส่วนท้องถิ่น",
+      "department": "เทศบาลตำบลไชโย",
+      "amount_million_baht": "35.984",
+      "amount_units": 359840
+    },
+    {
+      "code": "16014",
+      "ministry_code": "16000",
+      "ministry": "กระทรวงยุติธรรม",
+      "department": "สถาบันอนุญาโตตุลาการ",
+      "amount_million_baht": "27.9756",
+      "amount_units": 279756
+    }
+  ],
+  "sha256": {
+    "bb-group-byaspect-2568.csv": "9a44584b67c38a7cf4a36282f4e58ba319ad40868de746c6b6ce37bfe6e5bf90",
+    "bb-stg-2568.csv": "74c51cda09e375bb3c3b3db805caf9e6d5658a97f7c5b3a95f93d87525fa1814",
+    "bb-transaction-type-2568.csv": "fd22eb333762abadf0164d15833f95ca557a05544dfd7878c3f3e739befbe73f"
+  }
+}

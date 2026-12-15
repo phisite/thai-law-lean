@@ -1,5 +1,11 @@
 # Sources and provenance
 
+## Budget inputs (FY2568)
+
+The three Bureau of the Budget FY2568 CSVs (`bb-*.csv`), their hashes,
+licence, reconciliation totals, and open-data coverage caveats are documented
+separately in [`BUDGET.md`](BUDGET.md).
+
 ## Frozen CSV snapshots (corpus inputs)
 
 Both snapshots are PyThaiNLP/thai-law GitHub releases, stated upstream to be
