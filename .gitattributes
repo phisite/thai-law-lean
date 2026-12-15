@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Frozen Bureau of the Budget CSVs: preserve original bytes for SHA-256 checks.
+sources/bb-*.csv -text

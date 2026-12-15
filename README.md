@@ -6,9 +6,10 @@ Formalizing Thai statute law in Lean 4 (core only, no Mathlib), modeled on
 statute text as kernel-checked data, rules anchored to exact quotes,
 python/Lean parser agreement, and an explicit proved-vs-reading evidence split.
 
-**Status: Phase 0, Phase 1, Phase 1b (full Book I agreement), and a Phase 2
-pilot slice done.** Theorems prove statements about our encoding of the frozen
-snapshot; none claims a legal interpretation is correct.
+**Status: Phase 0, Phase 1, Phase 1b (full Book I agreement), a Phase 2
+pilot slice, and an FY2568 budget reconciliation pilot done.** Theorems prove
+statements about our encoding of the frozen snapshots; none claims a legal
+interpretation is correct.
 
 ## Phase 0 — corpus + parser agreement
 
@@ -92,6 +93,36 @@ definition with two-thirds penalty scaling over `Penalties.lean` bounds.
 Targeted section texts (59, 73, 74, 75, 80) are generated into
 `ThaiLaw/PenalBook1Data.lean`; quotes are kernel-checked against them.
 
+## FY2568 budget reconciliation pilot (`ThaiLaw/BudgetReconciliation.lean`)
+
+Deterministic, separately verified slice over the Bureau of the Budget's
+FY2568 open-data tables. All amounts are exact integer units of 100 baht
+(1 million baht = 10,000 units). The three frozen CSVs are SHA-256 checked
+before generation by `scripts/reconcile_budget.py` (see `sources/BUDGET.md`).
+
+| View | FY2568 total (million baht) | Units of 100 baht |
+|---|---:|---:|
+| Budget group by aspect | 3,752,700.0000 | 37,527,000,000 |
+| Strategy / agency | 3,752,700.0000 | 37,527,000,000 |
+| Transaction type | 3,629,812.6464 | 36,298,126,464 |
+| Difference | 122,887.3536 | 1,228,873,536 |
+
+All 2,963 transaction rows satisfy total = recurrent + capital, and every one
+of the 2,963 departments shared with the strategy table has identical totals.
+The strategy table has 2,985 departments; the **22 departments absent** from
+the transaction table sum to exactly 1,228,873,536 units = the aggregate gap.
+This is an **open-data coverage/classification gap between two published
+views**, not proof of unlawful spending, missing money, or a row arithmetic
+error; the data do not establish why those departments are absent.
+
+`ThaiLaw/BudgetData.lean` (generated, 20 kernel-checked theorems over all
+rows) and `ThaiLaw/BudgetReconciliation.lean` (10 headline theorems) prove
+these properties of the encoded tables. `ThaiLaw/BudgetProcedure.lean`
+(28 theorems) is a separate interpretive finite-state pilot over selected
+Budgetary Procedures Act B.E. 2561 provisions (ss. 4, 14, 35–36, 39, 43);
+its legal predicates are conclusory Boolean inputs and it is not yet
+quote-anchored to the official corpus captures.
+
 ## Layout
 
 ```
@@ -104,9 +135,13 @@ ThaiLaw/Refs.lean        มาตรา reference/header extraction from text
 ThaiLaw/Fault.lean       fault kinds, header/duplicate/dangling checkers + soundness lemmas
 ThaiLaw/CorpusIds.lean   GENERATED CCC + Penal id lists
 ThaiLaw/Faults.lean      GENERATED per-finding theorems (decide) + positive control
-scripts/extract_book1.py / lint_refs.py / gen_faults.py / test_*.py / audit.py
-sources/                 frozen CSV snapshots + extracted canonical text (see SOURCES.md)
+ThaiLaw/BudgetData.lean  GENERATED FY2568 tables + 20 kernel-checked theorems
+ThaiLaw/BudgetReconciliation.lean  FY2568 headline reconciliation results (10 theorems)
+ThaiLaw/BudgetProcedure.lean  selected Budgetary Procedures Act rules (28 theorems, interpretive)
+scripts/extract_book1.py / lint_refs.py / gen_faults.py / reconcile_budget.py / test_*.py / audit.py
+sources/                 frozen CSV snapshots + extracted canonical text (see SOURCES.md, BUDGET.md)
 results/faults.csv       linter findings (mechanical + reading tiers)
+results/budget-*.json/csv  FY2568 reconciliation summary and 22 absent departments
 ```
 
 ## Build
@@ -138,6 +173,11 @@ Windows: `pwsh .\build.ps1` · Linux/CI: `./build.sh`
   require the per-section statements).
 - Thai is the only authoritative text. English glosses, if added later, are
   non-authoritative working aids.
+- **FY2568 budget:** the kernel checks properties of the encoded CSV tables.
+  The gap's cause is not established; the open-data extracts do not prove
+  illegality or a misstatement. `BudgetProcedure.lean` is a partial
+  interpretive encoding with Boolean legal predicates as inputs, not legal
+  advice and not current-law verification.
 
 ## Data policy (scaling)
 

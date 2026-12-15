@@ -20,9 +20,11 @@ python scripts\gen_penalties.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\gen_penal_book1.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+python scripts\reconcile_budget.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\check_determinism.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-python -m unittest scripts.test_extract scripts.test_lint scripts.test_corpus_v2 scripts.test_penalties scripts.test_lint_paras scripts.test_corpus_v3
+python -m unittest scripts.test_extract scripts.test_lint scripts.test_corpus_v2 scripts.test_penalties scripts.test_lint_paras scripts.test_corpus_v3 scripts.test_budget
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python scripts\audit.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
