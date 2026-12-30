@@ -49,6 +49,26 @@ TITLES = {"ccc": "ประมวลกฎหมายแพ่งและพ�
 # only used as the fallback when search ranks a section out of its top-k.
 LAW_CODES = {"ccc": "ป0003-1D-0002", "penal": "ป0006-1D-0003"}
 THAI_DIGITS = str.maketrans("0123456789", "๐๑๒๓๔๕๖๗๘๙")
+# VLRS-style byte pins: SHA-256 of the frozen v3 corpora as captured 2026-12-12
+# (sources/SOURCES.md). The check refuses to run against different bytes —
+# drift in our own files must never masquerade as drift in the MCP database.
+PINNED_SHA256 = {
+    "sources/ccc-book1-frozen-v3.txt": "30d599a73b3e2c52298baf63cf7b625420e24ef9ad86ff552199f206dd177a38",
+    "sources/penal-frozen-v3.txt": "37b0ed331c38b5c62e4c035e86ba6af3b529d4b827a53cb1d28175890b47c087",
+    "sources/ccc-full-frozen-v3.txt": "3246d1796f65c32880b84a0cc3ed40409d52a5a5e5881dfb44e5ca79a3a7587a",
+}
+
+
+def verify_corpus_pins():
+    """Return {relpath: sha256} for the pinned corpora; abort on any mismatch."""
+    out = {}
+    for rel, want in PINNED_SHA256.items():
+        got = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+        if got != want:
+            raise SystemExit(f"corpus pin mismatch for {rel}:\n  pinned {want}\n  actual {got}\n"
+                             "The frozen corpus on disk is not the pinned capture — re-extract or re-pin deliberately.")
+        out[rel] = got
+    return out
 ITEM_RE = re.compile(r"^\[(\d+)\]\s+(.*?)\s*\|\s*มาตรา\s+([0-9]+(?:/[0-9]+)?)\s*$")
 FOOTNOTE_RE = re.compile(r"\[\^\d+\]")
 
@@ -380,6 +400,9 @@ def main():
     if args.code:
         complete_login(args.code)
 
+    pins = verify_corpus_pins()
+    print("corpus pins verified (SHA-256):", ", ".join(pins), flush=True)
+
     tok = access_token()
     init = mcp(tok, {"jsonrpc": "2.0", "id": 1, "method": "initialize",
                      "params": {"protocolVersion": "2025-06-18", "capabilities": {},
@@ -460,12 +483,14 @@ def main():
     base = ROOT / "results" / f"mcp-drift-{today}{suffix}"
     payload = {"date": today, "mcp": {"url": MCP_URL, "server": info, "data_as_of": mcp_header},
                "scope": {"ccc_book1": len(ccc), "penal": "all" if args.penal_all else "pilot"},
-               "counts": counts, "sections": results}
+               "counts": counts, "corpus_sha256": pins, "sections": results}
     Path(str(base) + ".json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
     lines = [f"# MCP drift check — {today}{' (full Penal)' if args.penal_all else ''}", "",
              "Frozen official v3 corpora vs live PlaToken thai-law MCP (`owner-law.platoken-ai.com/mcp`).",
              f"MCP server `{info.get('name')}` v`{info.get('version')}`; data line: {mcp_header or 'n/a'}",
+             "", "Corpus SHA-256 pins (verified before the run; see sources/SOURCES.md):",
+             *[f"- {k}  {v}" for k, v in pins.items()],
              "",
              f"Checked **{len(results)}** sections: " +
              ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + ".",

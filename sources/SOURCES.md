@@ -86,6 +86,21 @@ v3) is possible via the same browser route when needed.
   (299 records), and `scripts/lint_paras.py` lints both v3 corpora
   (0 mechanical findings).
 
+## Pinned corpus hashes (VLRS-style, 2026-12-30)
+
+SHA-256 of the frozen v3 byte streams as captured 2026-12-12 (matching the
+raw DOM-capture hashes above). `scripts/check_mcp_drift.py` verifies these
+pins before running and records them in every drift report; a mismatch means
+the corpus on disk is not the pinned capture (re-extract or re-pin
+deliberately — never silently). `eol=lf` in `.gitattributes` keeps the
+hashes identical across checkouts.
+
+| File | SHA-256 |
+|---|---|
+| `ccc-book1-frozen-v3.txt` (207,186 bytes) | `30d599a73b3e2c52298baf63cf7b625420e24ef9ad86ff552199f206dd177a38` |
+| `ccc-full-frozen-v3.txt` (1,595,950 bytes) | `3246d1796f65c32880b84a0cc3ed40409d52a5a5e5881dfb44e5ca79a3a7587a` |
+| `penal-frozen-v3.txt` (481,066 bytes) | `37b0ed331c38b5c62e4c035e86ba6af3b529d4b827a53cb1d28175890b47c087` |
+
 ## Derived frozen text (Phase 0)
 
 - `ccc-book1-frozen.txt`: canonical format (`@book`/`@s`/`@p` lines, LF endings,
